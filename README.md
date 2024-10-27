@@ -3,7 +3,7 @@
 A PoS <proof-of-stake> [Substrate](https://substrate.io/) node, enabling dApps as a service. :rocket: :rocket:
 
 All bugs, suggestions, and feature requests should be made upstream in the
-[Kahawa](https://github.com/MJR-Mu7/KahawaLatte/tree/master/substrate)
+[Kahawa](https://github.com/MJR-Mu7/KahawaLatte/tree/master)
 repository.
 
 # Kahawa supports Solidity/Ink/WASM CONTRACTS
