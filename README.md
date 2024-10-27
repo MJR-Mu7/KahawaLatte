@@ -12,7 +12,7 @@ repository.
 ## Getting Started
 
 #### Check for available codespace 
-####You need package protoc to build substrate on codebase
+######## You need package protoc to build substrate on codebase
  
 ```sh  
     sudo apt update
