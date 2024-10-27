@@ -7978,7 +7978,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solochain-template-node"
+name = "kahawa-template-node"
 version = "0.1.0"
 dependencies = [
  "clap",
@@ -8003,7 +8003,7 @@ dependencies = [
  "sc-transaction-pool",
  "sc-transaction-pool-api",
  "serde_json",
- "solochain-template-runtime",
+ "kahawa-template-runtime",
  "sp-api",
  "sp-block-builder",
  "sp-blockchain",
@@ -8020,7 +8020,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "solochain-template-runtime"
+name = "kahawa-template-runtime"
 version = "0.1.0"
 dependencies = [
  "frame-benchmarking",
