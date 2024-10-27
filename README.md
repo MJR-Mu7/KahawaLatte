@@ -6,10 +6,38 @@ All bugs, suggestions, and feature requests should be made upstream in the
 [Kahawa](https://github.com/MJR-Mu7/KahawaLatte/tree/master)
 repository.
 
-# Kahawa supports Solidity/Ink/WASM CONTRACTS
+### Kahawa supports Solidity/Ink/WASM CONTRACTS
 #### Inbuilt: EVM,WASM,NFTs,DAO,DeFi,IdENTITY,AGI via GaiaAi,ETH-Light-Sync
 
 ## Getting Started
+
+#### Check for available codespace 
+########You need package protoc to build substrate on codebase
+ 
+```sh  
+    sudo apt update
+    sudo apt install -y unzip
+    PROTOC_VERSION=$(curl -s "https://api.github.com/repos/protocolbuffers/protobuf/releases/latest" | grep -Po '"tag_name": "v\K[0-9.]+')
+    curl -Lo protoc.zip "https://github.com/protocolbuffers/protobuf/releases/latest/download/protoc-${PROTOC_VERSION}-linux-x86_64.zip"
+    sudo unzip -q protoc.zip bin/protoc -d /usr/local
+    sudo chmod a+x /usr/local/bin/protoc
+    rm -rf protoc.zip
+```
+
+then run code below to install cargo and rust toolchains if missing
+
+```sh
+    sudo apt install --assume-yes git clang curl libssl-dev llvm libudev-dev make protobuf-compiler
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    source $HOME/.cargo/env
+    rustc --version
+    rustup default stable
+    rustup update
+    rustup update nightly
+    rustup target add wasm32-unknown-unknown --toolchain nightly
+    rustup show
+    rustup +nightly show
+```
 
 Depending on your operating system and Rust version, there might be additional
 packages required to compile this template. Check the
@@ -22,7 +50,7 @@ installation](#alternatives-installations) options.
 Use the following command to build the node without launching it:
 
 ```sh
-cargo build --package solochain-template-node --release
+    cargo build --package kahawa-template-node --release
 ```
 
 ### Embedded Docs
@@ -31,7 +59,7 @@ After you build the project, you can use the following command to explore its
 parameters and subcommands:
 
 ```sh
-./target/release/solochain-template-node -h
+    ./target/release/kahawa-template-node -h
 ```
 
 You can generate and view the [Rust
@@ -39,7 +67,7 @@ Docs](https://doc.rust-lang.org/cargo/commands/cargo-doc.html) for this template
 with this command:
 
 ```sh
-cargo +nightly doc --open
+    cargo +nightly doc --open
 ```
 
 ### Single-Node Development Chain
@@ -48,19 +76,19 @@ The following command starts a single-node development chain that doesn't
 persist state:
 
 ```sh
-./target/release/solochain-template-node --dev
+    ./target/release/kahawa-template-node --dev
 ```
 
 To purge the development chain's state, run the following command:
 
 ```sh
-./target/release/solochain-template-node purge-chain --dev
+    ./target/release/kahawa-template-node purge-chain --dev
 ```
 
 To start the development chain with detailed logging, run the following command:
 
 ```sh
-RUST_BACKTRACE=1 ./target/release/solochain-template-node -ldebug --dev
+    RUST_BACKTRACE=1 ./target/release/kahawa-template-node -ldebug --dev
 ```
 
 Development chains:
@@ -80,7 +108,7 @@ similar to the following:
 $ mkdir my-chain-state
 
 // Use of that folder to store the chain state
-$ ./target/release/solochain-template-node --dev --base-path ./my-chain-state/
+$ ./target/release/kahawa-template-node --dev --base-path ./my-chain-state/
 
 // Check the folder structure created inside the base path after running the chain
 $ ls ./my-chain-state
